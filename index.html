@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6MABh8I5Mlq6/jsDS1g8HpGdSwlXNbXsKby2FVfDjbM='; style-src-elem 'sha256-ZrTguGHBgDBbFhEhqSlTw2KwEVc6K+31hZHbAjWjkPI='; style-src-attr 'none'; img-src data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sreekar as a runner: his habits, his year and his bests, read from every run he recorded.">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d2456'/%3E%3Crect x='10' y='20' width='44' height='24' rx='12' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Sreekar · Running</title>
+<style>
+/* Layout idea: a calm page under a dusk sky. One soft gradient (the hour he runs) holds the year drawn as a lap of
+   the track; everything else is quiet paper, a lot of air, one coral for the marks. Words are few and large. */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 600; font-display: swap; src: url(fonts/bricolage-grotesque-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url(fonts/figtree-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url(fonts/figtree-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url(fonts/figtree-600-normal.woff2) format("woff2"); }
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1; --panel: #ffffff; --panel-2: #eeede8; --ink: #1a1b20; --ink-2: #5c5e67; --ink-3: #6e7078; --faint: #a4a6ad; --rule: rgba(26,27,32,.09); --grid: #efeeea; --axis: #cfcfcb;
+  --accent: #e2532a; --accent-ink: #c2441f;
+  --s1: #e2532a; --s2: #2f7de1; --s3: #00a888;
+  --band-a: rgba(226,83,42,.07); --band-b: rgba(26,27,32,.035);
+  --dusk: radial-gradient(120% 90% at 100% 100%, rgba(226,120,90,.42), transparent 60%), linear-gradient(155deg, #191838 0%, #2d2456 38%, #5e3163 72%, #8f3f57 100%);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow: 0 1px 2px rgba(26,27,32,.04), 0 16px 36px -24px rgba(26,27,32,.18);
+  --bib: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1014; --panel: #17191f; --panel-2: #22252d; --ink: #edece8; --ink-2: #a9abb5; --ink-3: #8f929c; --faint: #6b6e78; --rule: rgba(255,255,255,.09); --grid: #22252d; --axis: #3d414c;
+    --accent: #f0623a; --accent-ink: #ff9474;
+    --s1: #f0623a; --s2: #4a95f0; --s3: #12b392;
+    --band-a: rgba(240,98,58,.10); --band-b: rgba(255,255,255,.035);
+    --dusk: radial-gradient(120% 90% at 100% 100%, rgba(226,120,90,.34), transparent 60%), linear-gradient(155deg, #15142f 0%, #271f4b 38%, #552b58 72%, #863b50 100%);
+    --shadow: none; --bib: #1d2027;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+@media (max-width: 700px) { .wrap { padding: 0 18px; } }
+
+header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.bar { display: flex; align-items: center; gap: 4px 28px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 600 1.125rem/1 var(--display); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.brand svg { width: 30px; height: 20px; display: block; }
+nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; max-width: 100%; }
+nav a { color: var(--ink-2); font-weight: 500; font-size: 0.9688rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a.on { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+@media (max-width: 700px) { .bar { padding-top: 12px; padding-bottom: 8px; min-height: 0; } nav { margin-left: -9px; width: calc(100% + 18px); gap: 0; justify-content: space-between; } nav a { padding: 7px 9px; font-size: 0.9375rem; } }
+@media (max-width: 350px) { nav a { padding: 7px 6px; font-size: 0.875rem; } }
+
+.eyebrow { font: 600 0.8125rem/1.2 var(--body); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--display); font-weight: 600; overflow-wrap: anywhere; }
+body { overflow-wrap: break-word; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); line-height: 1.06; letter-spacing: -.028em; }
+h3 { font-size: 1.3125rem; line-height: 1.18; letter-spacing: -.015em; }
+p { margin: 0; }
+.lede { font-size: 1.25rem; line-height: 1.45; color: var(--ink-2); max-width: 46ch; }
+.sub { color: var(--ink-2); font-size: 0.9688rem; line-height: 1.45; max-width: 60ch; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* the dusk sky: the one loud surface, used once */
+.dusk { background: var(--dusk); color: #fff; border-radius: 32px; margin-top: 10px; padding: 56px 56px 50px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px 36px; align-items: center; overflow: hidden; }
+.dusk .eyebrow { color: rgba(255,255,255,.82); }
+.dusk h1 { font-size: clamp(2.75rem, 5.6vw, 4.25rem); margin: 16px 0 16px; }
+.dusk .lede { color: rgba(255,255,255,.9); }
+.dusk .facts { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 38px; }
+.dusk .facts div { font-size: 0.875rem; color: rgba(255,255,255,.85); }
+.dusk .facts b { display: block; white-space: nowrap; font: 600 2rem/1.05 var(--display); letter-spacing: -.02em; color: #fff; margin-bottom: 2px; }
+.dusk .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dusk .cap { font-size: 0.8438rem; color: rgba(255,255,255,.92); text-align: center; margin-top: 2px; }
+@media (max-width: 900px) { .dusk { grid-template-columns: minmax(0, 1fr); padding: 34px 24px 28px; border-radius: 24px; } .dusk .facts { margin-top: 26px; } }
+svg.oval text { fill: #fff; font-family: var(--display); }
+svg.oval .runbar { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+svg.oval a:hover .runbar, svg.oval a:focus-visible .runbar { stroke: #ffc9a8; stroke-width: 6; }
+svg.oval a:focus-visible { outline: none; }
+
+.phead { padding-top: 58px; padding-bottom: 6px; }
+.phead h1 { margin: 14px 0 14px; font-size: clamp(2.375rem, 5.4vw, 3.75rem); }
+@media (max-width: 700px) { .phead { padding-top: 30px; } }
+section.sec { padding-top: 92px; }
+.sechead { margin-bottom: 30px; display: grid; gap: 10px; }
+@media (max-width: 700px) { section.sec { padding-top: 60px; } .sechead { margin-bottom: 22px; } }
+.more { display: inline-block; margin-top: 26px; font-weight: 600; font-size: 1rem; }
+
+.panel { background: var(--panel); border-radius: 22px; padding: 28px 30px; min-width: 0; box-shadow: var(--shadow); }
+@media (prefers-color-scheme: dark) { .panel { border: 1px solid var(--rule); } }
+@media (max-width: 700px) { .panel { padding: 20px; border-radius: 18px; } }
+.grid { display: grid; gap: 20px; }
+.grid > * { min-width: 0; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+.stack > * { min-width: 0; }
+.panel h3 + .sub { margin-top: 6px; margin-bottom: 18px; }
+.panel h3:only-child { margin-bottom: 0; }
+
+.trait { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; }
+.trait p { color: var(--ink-2); font-size: 1rem; line-height: 1.45; }
+.trait svg { display: block; width: 100%; height: auto; margin-top: 14px; overflow: visible; }
+.trait .count { font: 600 3.5rem/1 var(--display); letter-spacing: -.03em; color: var(--accent); margin-top: 10px; }
+
+/* the read: six short statements */
+.says { display: grid; gap: 0; }
+.say { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 20px; padding: 34px 0; border-top: 1px solid var(--rule); }
+.say:first-child { border-top: 0; padding-top: 6px; }
+.say .i { font: 600 0.9375rem/1.9 var(--display); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.say h2 { font-size: clamp(1.625rem, 3.4vw, 2.5rem); }
+.say p { grid-column: 2; color: var(--ink-2); font-size: 1.1562rem; line-height: 1.5; max-width: 52ch; margin-top: 6px; }
+@media (max-width: 700px) { .say { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 8px; padding: 24px 0; } .say p { font-size: 1.0625rem; } }
+
+.chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 26px 28px; margin-top: 30px; }
+.chapter .n { font: 600 0.875rem/1 var(--display); color: var(--accent-ink); }
+.chapter h3 { margin: 8px 0 3px; }
+.chapter .when { font-size: 0.8438rem; color: var(--ink-3); }
+.chapter p { font-size: 0.9688rem; line-height: 1.45; color: var(--ink-2); margin-top: 8px; }
+
+.now { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px 48px; align-items: center; }
+.now p { color: var(--ink-2); max-width: 44ch; margin-top: 12px; font-size: 1.125rem; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.trio div { font-size: 0.875rem; color: var(--ink-2); line-height: 1.35; }
+.trio b { display: block; font: 600 1.875rem/1.1 var(--display); letter-spacing: -.02em; color: var(--ink); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) { .now { grid-template-columns: minmax(0, 1fr); } }
+
+/* personal bests as race bibs */
+.bibs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; }
+.bib { position: relative; background: var(--bib); border-radius: 14px; padding: 34px 20px 22px; text-align: center; box-shadow: var(--shadow); }
+@media (prefers-color-scheme: dark) { .bib { border: 1px solid var(--rule); } }
+.bib::before, .bib::after { content: ""; position: absolute; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 1px 1px rgba(0,0,0,.18); }
+.bib::before { left: 15px; } .bib::after { right: 15px; }
+.bib .d { font: 600 0.8125rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+.bib .t { font: 600 clamp(2.75rem, 5.4vw, 3.5rem)/1 var(--display); letter-spacing: -.035em; margin: 12px 0 8px; font-variant-numeric: tabular-nums; }
+.bib .p { font-size: 0.9375rem; color: var(--ink-2); }
+.bib .w { margin-top: 14px; font-size: 0.875rem; color: var(--ink-3); }
+.approx { color: var(--ink-3); margin-left: 5px; cursor: help; text-decoration: none; }
+.tag { display: inline-block; font-size: 0.7812rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--panel-2); color: var(--ink-2); margin-left: 8px; vertical-align: 2px; white-space: nowrap; font-family: var(--body); letter-spacing: 0; }
+
+.chart { width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink-2); font-size: 12px; font-family: var(--body); }
+svg .gridl { stroke: var(--grid); stroke-width: 1; }
+svg .axisl { stroke: var(--axis); stroke-width: 1; }
+svg .ref { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 6 4; }
+svg .bar { fill: var(--s1); }
+svg .hit { fill: transparent; }
+svg g.col:hover .bar, svg a:hover .mark { filter: brightness(1.14); }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+svg a:focus-visible { outline: none; }
+svg a:focus-visible .dot, svg a:focus-visible .mark { stroke: var(--ink); stroke-width: 2; }
+svg .line { fill: none; stroke: var(--s1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg .mini-l { font-size: 11.5px; fill: var(--ink-3); }
+.legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink-2); margin: 0 0 14px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+details summary { cursor: pointer; }
+details.tv { margin-top: 14px; }
+details.tv summary { color: var(--ink-3); font-size: 0.8438rem; width: fit-content; max-width: 100%; }
+details.tv .scroll { margin-top: 8px; max-height: 340px; overflow: auto; }
+details.fold > summary { font-weight: 600; color: var(--ink-2); width: fit-content; max-width: 100%; }
+details.fold ul { margin: 16px 0 0; padding-left: 20px; color: var(--ink-2); max-width: 70ch; display: grid; gap: 8px; font-size: 0.9688rem; }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.9688rem; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { color: var(--ink-3); font-weight: 500; font-size: 0.8438rem; }
+td.num, th.num { text-align: right; }
+td.name { white-space: normal; min-width: 160px; }
+tr:last-child td { border-bottom: 0; }
+td a { text-decoration-color: transparent; font-weight: 500; }
+td a:hover { text-decoration-color: var(--accent); }
+th button { all: unset; cursor: pointer; color: inherit; font: inherit; }
+th button:hover, th[aria-sort] button { color: var(--ink); }
+th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.scroll { overflow-x: auto; }
+@media (max-width: 560px) { th, td { padding: 9px 6px; } table { font-size: 0.9062rem; } .opt { display: none; } td.name { min-width: 0; } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
+.chip { font: 500 0.9375rem/1 var(--body); padding: 10px 16px; border-radius: 999px; border: 0; background: var(--panel); color: var(--ink-2); cursor: pointer; box-shadow: var(--shadow); }
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.rows .rw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.rows .rw:first-child { border-top: 0; }
+.rows .rw span:first-child { font-weight: 600; }
+.rows .rw span:last-child { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.9375rem; }
+.rows a { text-decoration-color: transparent; }
+.rows a:hover { text-decoration-color: var(--accent); }
+
+.story { font: 600 clamp(1.375rem, 2.8vw, 1.875rem)/1.25 var(--display); letter-spacing: -.02em; max-width: 26em; color: var(--ink); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 26px 20px; }
+.figs > * { min-width: 0; }
+.fig .l { font-size: 0.875rem; color: var(--ink-2); }
+.fig .v { font: 600 clamp(1.625rem, 8.4vw, 2.25rem)/1.1 var(--display); letter-spacing: -.03em; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fig .v small { font: 500 0.9375rem/1.2 var(--body); letter-spacing: 0; color: var(--ink-2); margin-left: 5px; display: inline-block; }
+.fig .x { color: var(--ink-3); font-size: 0.8438rem; margin-top: 3px; }
+@media (max-width: 560px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } }
+.pn a { min-width: 0; }
+.pn { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; flex-wrap: wrap; font-weight: 600; font-size: 0.9688rem; }
+.note { color: var(--ink-3); font-size: 0.875rem; max-width: 70ch; margin-top: 18px; }
+
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 10px; padding: 9px 12px; font-size: 0.8438rem; line-height: 1.45; display: none; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: 270px; }
+#tip .tt { opacity: .7; margin-bottom: 2px; }
+#tip .tr { display: flex; justify-content: space-between; gap: 16px; }
+#tip .tr b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#tip .tr span { opacity: .7; }
+footer { margin-top: 110px; padding: 0 0 48px; color: var(--ink-3); font-size: 0.8438rem; }
+footer .wrap { display: flex; gap: 8px 24px; flex-wrap: wrap; justify-content: space-between; }
+.loading, .err { color: var(--ink-2); padding: 90px 0; text-align: center; }
+main { display: block; min-height: 100vh; }
+
+/* motion: everything is readable without it, and none of it runs for people who ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: .001; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+  @keyframes sky { from { background-position: 0 0, 0 30%; } to { background-position: 0 0, 0 0; } }
+  a, .chip, th button, nav a { transition: color .15s, background-color .2s, text-decoration-color .15s, box-shadow .2s; }
+  .dusk { animation: fade .6s ease both; }
+  .dusk > div > *, .phead > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .dusk > div > :nth-child(2), .phead > :nth-child(2) { animation-delay: .08s; }
+  .dusk > div > :nth-child(3), .phead > :nth-child(3) { animation-delay: .16s; }
+  .dusk > div > :nth-child(4), .phead > :nth-child(4) { animation-delay: .24s; }
+  svg.oval .lanel { stroke-dasharray: 1; animation: draw 1.2s cubic-bezier(.4,0,.2,1) both; }
+  svg.oval .runbar { stroke-dasharray: 1; animation: draw .5s cubic-bezier(.2,.7,.2,1) both; transition: stroke .15s, stroke-width .15s; }
+  svg.oval .mo { animation: fade .6s ease .5s both; }
+  svg.oval .big { animation: rise .7s cubic-bezier(.2,.7,.2,1) .25s both; }
+  svg.oval .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out 2s infinite; }
+  .rv { opacity: 0; transform: translateY(18px); }
+  .rv.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .rv:not(.in) svg .bar, .rv:not(.in) svg .dot, .rv:not(.in) svg .line, .rv:not(.in) .mk { animation-play-state: paused; }
+  .chart:not(.still) svg .bar, .trait svg .bar { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--i, 0s); }
+  .chart:not(.still) svg .line, .trait svg .line { stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.4,0,.2,1) .15s both; }
+  .chart:not(.still) svg .dot, .trait svg .mk { transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay: var(--i, 0s); }
+  .chart:not(.still) svg .ref { animation: fade .6s ease .4s both; }
+  .bib.rv.in, .trait.rv.in { transition: opacity .7s ease, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .bib.rv.in:hover, .trait.rv.in:hover { transform: translateY(-5px); transition-delay: 0s; }
+  tbody tr { transition: background-color .15s; }
+  tbody tr:hover { background: var(--band-b); }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#/"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="17" rx="8.5" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>Sreekar runs</a>
+  <nav aria-label="Pages"><a href="#/" id="nav-home">Overview</a><a href="#/runner" id="nav-runner">You</a><a href="#/patterns" id="nav-patterns">Patterns</a><a href="#/records" id="nav-records">Records</a><a href="#/runs" id="nav-runs">Runs</a></nav>
+</div></header>
+<main id="app"><p class="loading">Loading…</p></main>
+<footer><div class="wrap"><span>From Sreekar's own run recordings. No routes or places.</span><span id="upd"></span></div></footer>
+<div id="tip" role="status"></div>
+<script>
+"use strict";
+// The site is never shown inside another site's frame (a meta policy cannot forbid framing, so the page does).
+if (self !== top) { document.documentElement.hidden = true; throw new Error("This page does not load inside a frame."); }
+// ---------------------------------------------------------------- small helpers
+const SVGNS = "http://www.w3.org/2000/svg";
+function setAttrs(e, attrs) {
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "text") e.textContent = v;
+    else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+}
+function addKids(e, kids) {
+  for (const k of kids.flat(Infinity)) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const h = (tag, attrs, ...kids) => { const e = document.createElement(tag); setAttrs(e, attrs); return addKids(e, kids); };
+const sv = (tag, attrs, ...kids) => { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); return addKids(e, kids); };
+const pad = n => String(n).padStart(2, "0");
+const half = x => Math.floor(x + 0.5);
+const pace = s => { s = half(s); return Math.floor(s / 60) + ":" + pad(s % 60); };
+const clock = s => { s = half(s); const H = Math.floor(s / 3600), M = Math.floor(s % 3600 / 60); return H ? `${H}:${pad(M)}:${pad(s % 60)}` : `${M}:${pad(s % 60)}`; };
+function dur(sec) {
+  const s = half(sec);
+  if (s < 60) return s + " s";
+  let H = Math.floor(s / 3600), M = half(s % 3600 / 60);
+  if (M === 60) { H += 1; M = 0; }
+  return H ? `${H} h ${M} min` : `${M} min`;
+}
+function durNodes(sec) {          // "44 h 11 min" with the units set small, for a tile
+  return dur(sec).split(" ").map((p, i) => i % 2 ? h("small", { text: p, style: "margin-right:6px" }) : p);
+}
+const km1 = v => v.toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const km2 = v => v.toFixed(2);
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const WDAY = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const utc = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+const DAYMS = 86400000;
+const dshort = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MON[m - 1]} ${y}`; };
+const dlong = iso => { const [y, m, d] = iso.split("-").map(Number); return `${WDAY[(new Date(utc(iso)).getUTCDay() + 6) % 7]} ${d} ${MONTH[m - 1]} ${y}`; };
+const isoOf = ms => { const d = new Date(ms); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; };
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd", "th", "th", "th", "th", "th", "th"][n % 10]);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
+const BAND = { short: { label: "Short (under 4 km)", color: "var(--s2)" }, mid: { label: "Medium (4 to 9 km)", color: "var(--s1)" }, long: { label: "Long (9 km and over)", color: "var(--s3)" } };
+const runLink = (r, text) => h("a", { href: "#/run/" + r.id, text: text || r.name });
+const noisy = r => r.gps != null && r.gps >= S.gps.noteFrom;
+const gpsTag = r => noisy(r) ? h("span", { class: "approx", role: "img", title: `Recorded with GPS jumps (${r.gps}% of the distance), so the true figure may be slightly slower or shorter`, "aria-label": "approximate: recorded with GPS jumps", text: "≈" }) : null;
+const gpsNote = runs => runs.some(noisy) ? h("p", { class: "note", text: "≈ recorded with GPS jumps, so the true figure may be slightly slower or shorter." }) : null;
+const fadeText = r => r.fade == null ? "–" : r.fade === 0 ? "even" : `${Math.abs(r.fade).toFixed(1)}% ${r.fade > 0 ? "slower" : "faster"}`;
+
+// ---------------------------------------------------------------- motion
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let busy = 0;
+function countUp(node, value, fmt) {
+  // the figure runs up to its value once; the page is marked busy meanwhile so tests read the final text
+  if (CALM || !value) { node.textContent = fmt(value); return node; }
+  if (node instanceof HTMLElement) { node.style.minWidth = fmt(value).length * 0.62 + "em"; node.style.fontVariantNumeric = "tabular-nums"; }   // holds its final width while it counts
+  const t0 = performance.now(), ms = 1100;
+  busy++; document.body.dataset.busy = "1";
+  node.textContent = fmt(0);
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = fmt(k < 1 ? value * e : value);
+    if (k < 1 && node.isConnected) requestAnimationFrame(step);
+    else { node.textContent = fmt(value); if (--busy === 0) delete document.body.dataset.busy; }
+  };
+  requestAnimationFrame(step);
+  return node;
+}
+let revealer = null;
+function reveal(root) {
+  // sections fade up as they are scrolled to; without the observer, or with reduced motion, nothing is ever hidden
+  if (revealer) revealer.disconnect();
+  if (CALM || !("IntersectionObserver" in window)) return;
+  revealer = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } }, { threshold: 0.04 });
+  const seen = new Map();
+  for (const e of root.querySelectorAll(".sechead, .panel, .bib, .chapter, .say, .figs, .chips, .more, .pn, .note, details.fold, section > .wrap > .chart")) {
+    if (e.closest(".rv")) continue;                      // a panel inside a revealed block comes with it
+    const i = seen.get(e.parentNode) || 0; seen.set(e.parentNode, i + 1);
+    e.classList.add("rv"); e.style.setProperty("--d", Math.min(i, 5) * 0.07 + "s");
+    revealer.observe(e);
+  }
+}
+
+// ---------------------------------------------------------------- tooltip
+const tipEl = document.getElementById("tip");
+function tipShow(x, y, title, rows) {
+  tipEl.replaceChildren(h("div", { class: "tt", text: title }), ...rows.map(([label, value]) => h("div", { class: "tr" }, h("span", { text: label }), h("b", { text: value }))));
+  tipEl.style.display = "block";
+  const w = tipEl.offsetWidth, ht = tipEl.offsetHeight;
+  tipEl.style.left = Math.max(6, Math.min(x + 14, innerWidth - w - 6)) + "px";
+  tipEl.style.top = (y - ht - 12 < 6 ? y + 16 : y - ht - 12) + "px";
+}
+const tipHide = () => { tipEl.style.display = "none"; };
+document.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") tipHide(); }, true);
+addEventListener("scroll", tipHide, { passive: true });
+function tipOn(el, title, rows) {
+  el.addEventListener("pointermove", e => tipShow(e.clientX, e.clientY, title, rows));
+  el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") tipHide(); });
+  // a finger does not hover: a tap on a mark shows its figures, a tap anywhere else or a scroll puts them away
+  el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") tipShow(e.clientX, e.clientY, title, rows); });
+  // only links take keyboard focus (other marks would become unmarked tab stops; their figures are in the table view)
+  if (el.tagName.toLowerCase() !== "a") return;
+  el.addEventListener("focus", () => { const b = el.getBoundingClientRect(); tipShow(b.left + b.width / 2, b.top, title, rows); });
+  el.addEventListener("blur", tipHide);
+}
+
+// ---------------------------------------------------------------- chart plumbing
+let observers = [];
+function chart(draw, height) {
+  // a chart redraws at its container's real width, so text never scales with the picture;
+  // it is given its height at once, so nothing below it moves when the drawing arrives
+  const box = h("div", { class: "chart", style: `min-height:${height}px` });
+  let last = 0;
+  // drawn on the next frame, not inside the observer's own callback, so that drawing never re-triggers it
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => { const w = Math.floor(box.clientWidth); if (w && w !== last) { if (last) box.classList.add("still"); last = w; box.replaceChildren(draw(w)); } }));
+  ro.observe(box); observers.push(ro);
+  return box;
+}
+function tableView(head, rows, numFrom = 1) {
+  return h("details", { class: "tv" }, h("summary", { text: "View as table" }),
+    h("div", { class: "scroll", tabindex: 0, role: "group", "aria-label": "Table of the chart's figures" }, h("table", null,
+      h("thead", null, h("tr", null, head.map((t, i) => h("th", { class: i >= numFrom ? "num" : null, text: t })))),
+      h("tbody", null, rows.map(r => h("tr", null, r.map((c, i) => h("td", { class: i >= numFrom ? "num" : null }, c))))))));
+}
+function spaced(labels, pad = 10) {
+  // labels = [{x, text, anchor}] in drawing order; returns those that do not touch the one kept before them
+  const out = []; let edge = -1e9;
+  for (const l of labels) {
+    const w = String(l.text).length * 7, left = l.anchor === "start" ? l.x : l.anchor === "end" ? l.x - w : l.x - w / 2;
+    if (left >= edge + pad) { out.push(l); edge = left + w; }
+  }
+  return out;
+}
+function niceTicks(max, target = 4) {
+  if (max <= 0) return [0, 1];
+  const raw = max / target, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = [];
+  for (let v = 0; v < max + step * 0.999; v += step) out.push(Math.round(v * 1000) / 1000);
+  return out;
+}
+function paceTicks(lo, hi) {
+  const span = hi - lo, step = [15, 30, 60, 120, 300].find(s => span / s <= 6) || 600;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v);
+  return out;
+}
+function barPath(x, y, w, ht) {            // square at the baseline, 4px rounded at the data end
+  const r = Math.min(4, w / 2, ht);
+  return `M${x},${y + ht}V${y + r}a${r},${r} 0 0 1 ${r},${-r}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}V${y + ht}Z`;
+}
+// columns: rows = [{v, xl, tip:[title, rows]}]; one series, one colour
+function columns(w, rows, o = {}) {
+  const H = o.h || 226, m = { l: 34, r: 6, t: 24, b: 24 }, pw = w - m.l - m.r, ph = H - m.t - m.b;
+  const ticks = niceTicks(Math.max(...rows.map(r => r.v), o.min || 0)), top = ticks[ticks.length - 1];
+  const band = pw / rows.length, bw = Math.max(2, Math.min(24, band - 2));
+  const svg = sv("svg", { viewBox: `0 0 ${w} ${H}`, role: "img", "aria-label": o.label || "Chart" });
+  for (const t of ticks) {
+    const y = m.t + ph - t / top * ph;
+    svg.append(sv("line", { class: t ? "gridl" : "axisl", x1: m.l, x2: w - m.r, y1: y, y2: y }), sv("text", { x: m.l - 6, y: y + 4, "text-anchor": "end", text: t }));
+  }
+  if (o.unit) svg.append(sv("text", { x: m.l - 6, y: 8, "text-anchor": "end", text: o.unit }));
+  rows.forEach((r, i) => {
+    const x0 = m.l + i * band, ht = r.v / top * ph, g = sv("g", { class: "col" });
+    if (r.v > 0) g.append(sv("path", { class: "bar", style: `--i:${(i / rows.length * 0.6).toFixed(3)}s`, d: barPath(x0 + (band - bw) / 2, m.t + ph - ht, bw, ht) }));
+    g.append(sv("rect", { class: "hit", x: x0, y: m.t, width: band, height: ph + 2 }));
+    if (r.tip) tipOn(g, r.tip[0], r.tip[1]);
+    svg.append(g);
+  });
+  for (const l of spaced(rows.map((r, i) => ({ x: m.l + i * band + band / 2, text: r.xl })).filter(l => l.text), 6)) svg.append(sv("text", { x: l.x, y: H - 6, "text-anchor": "middle", text: l.text }));
+  return svg;
+}
+// a pace axis runs upside down: a smaller number of minutes per km is faster, and faster is drawn higher
+function paceFrame(w, H, m, lo, hi, svg) {
+  const ph = H - m.t - m.b, y = v => m.t + (v - lo) / (hi - lo) * ph;
+  for (const t of paceTicks(lo, hi)) svg.append(sv("line", { class: "gridl", x1: m.l, x2: w - m.r, y1: y(t), y2: y(t) }), sv("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end", text: pace(t) }));
+  svg.append(sv("text", { x: 0, y: 8, text: "min per km" }));
+  return y;
+}
+
+// ---------------------------------------------------------------- data
+let S = null, RUNS = null, BYID = null;
+const cache = {};
+async function getJSON(path) {
+  if (!cache[path]) cache[path] = fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(path + ": " + r.status); return r.json(); });
+  return cache[path];
+}
+const runFacts = r => [["Distance", km2(r.km) + " km"], ["Time", clock(r.mov)], ["Pace", pace(r.pace) + " /km"]];
+
+// ---------------------------------------------------------------- shared pieces
+const el = (cls, ...kids) => h("div", { class: cls }, kids);
+function sec(eyebrow, title, sub, ...body) {
+  return h("section", { class: "sec" }, h("div", { class: "wrap" },
+    h("div", { class: "sechead" }, h("div", { class: "eyebrow", text: eyebrow }), h("h2", { text: title }), sub ? h("p", { class: "sub", text: sub }) : null),
+    body));
+}
+const trait = key => (S.traits || []).find(t => t.key === key);
+const yearsOf = () => { const out = []; for (let y = +S.first.slice(0, 4); y <= +S.today.slice(0, 4); y++) out.push(y); return out; };
+const span = (a, b) => { const [y1, m1, d1] = a.split("-").map(Number), [y2, m2, d2] = b.split("-").map(Number); return y1 === y2 ? (m1 === m2 ? `${d1} to ${d2} ${MON[m2 - 1]}` : `${d1} ${MON[m1 - 1]} to ${d2} ${MON[m2 - 1]}`) : `${dshort(a)} to ${dshort(b)}`; };
+
+// the year drawn as a lap of the track: one line per run, set around the oval by date, longer for a longer run
+function yearTrack(year) {
+  const W = 560, H = 380, cx = 280, cy = 190, L = 200, R = 95, P = 2 * L + 2 * Math.PI * R;
+  const at = (t, off) => {
+    const d = ((t % 1) + 1) % 1 * P; let x, y, nx, ny;
+    if (d < L) { x = cx - L / 2 + d; y = cy + R; nx = 0; ny = 1; }
+    else if (d < L + Math.PI * R) { const a = (d - L) / R; nx = Math.sin(a); ny = Math.cos(a); x = cx + L / 2 + R * nx; y = cy + R * ny; }
+    else if (d < 2 * L + Math.PI * R) { x = cx + L / 2 - (d - L - Math.PI * R); y = cy - R; nx = 0; ny = -1; }
+    else { const a = (d - 2 * L - Math.PI * R) / R; nx = -Math.sin(a); ny = -Math.cos(a); x = cx - L / 2 + R * nx; y = cy + R * ny; }
+    return [x + nx * off, y + ny * off];
+  };
+  const y0 = Date.UTC(year, 0, 1), len = Date.UTC(year + 1, 0, 1) - y0, tOf = iso => (utc(iso) - y0) / len;
+  const runs = RUNS.filter(r => +r.date.slice(0, 4) === year), km = runs.reduce((a, r) => a + r.km, 0), top = Math.max(...RUNS.map(r => r.km));
+  const svg = sv("svg", { class: "oval", viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": `Every run of ${year} set around a running track: ${runs.length} runs, ${km1(km)} km` });
+  for (const o of [0, -10, -20, -30]) svg.append(sv("rect", { class: "lanel", pathLength: 1, x: cx - L / 2 - (R + o), y: cy - (R + o), width: L + 2 * (R + o), height: 2 * (R + o), rx: R + o, fill: "none", stroke: "#fff", "stroke-width": o === 0 || o === -30 ? 1.6 : 1, opacity: o === 0 ? .95 : .5 }));
+  for (let mo = 0; mo < 12; mo++) {
+    const t = (Date.UTC(year, mo, 1) - y0) / len, tm = (Date.UTC(year, mo, 15) - y0) / len, [x1, y1] = at(t, -30), [x2, y2] = at(t, 0), [lx, ly] = at(tm, -43);
+    svg.append(sv("line", { class: "mo", x1, y1, x2, y2, stroke: "#fff", "stroke-width": mo ? 1 : 3.5, opacity: mo ? .5 : 1 }),
+      sv("text", { class: "mo", x: lx, y: ly + 4, "text-anchor": "middle", style: "font-size:11.5px;font-weight:600;letter-spacing:.02em", opacity: .88, text: MON[mo] }));
+  }
+  for (const r of runs) {
+    const t = tOf(r.date), [x1, y1] = at(t, 7), [x2, y2] = at(t, 7 + Math.max(4, r.km / top * 58));
+    const a = sv("a", { href: "#/run/" + r.id, "aria-label": `${dshort(r.date)}: ${km1(r.km)} km` }, sv("line", { x1, y1, x2, y2, stroke: "transparent", "stroke-width": 5 }), sv("path", { class: "runbar", pathLength: 1, fill: "none", style: `animation-delay:${(0.5 + t * 1.5).toFixed(3)}s`, d: `M${x1},${y1}L${x2},${y2}` }));
+    tipOn(a, `${dshort(r.date)} · ${r.name}`, runFacts(r));
+    svg.append(a);
+  }
+  if (+S.today.slice(0, 4) === year) { const [x, y] = at(tOf(S.today), -15); svg.append(sv("circle", { class: "ping", cx: x, cy: y, r: 6, fill: "none", stroke: "#fff", "stroke-width": 1.5, opacity: 0 }), sv("circle", { cx: x, cy: y, r: 4.5, fill: "#fff" }), sv("circle", { cx: x, cy: y, r: 9, fill: "none", stroke: "#fff", opacity: .6 })); }
+  svg.append(sv("text", { x: cx, y: cy - 31, "text-anchor": "middle", style: "font-size:13px;font-weight:600;letter-spacing:.02em", opacity: .88, text: `km in ${year}` }),
+    countUp(sv("text", { class: "big", x: cx, y: cy + 27, "text-anchor": "middle", style: "font-size:54px;font-weight:600;letter-spacing:-.03em" }), km, km1));
+  return svg;
+}
+
+// ---------------------------------------------------------------- small pictures for the habits
+const MW = 300, MH = 78;
+const mini = label => sv("svg", { viewBox: `0 0 ${MW} ${MH}`, role: "img", "aria-label": label });
+function miniClock(t) {
+  const svg = mini("Runs by hour of the day"), top = Math.max(...t.hours.map(x => x.n)), bw = MW / 24;
+  for (let hr = 0; hr < 24; hr++) {
+    const n = (t.hours.find(x => x.h === hr) || { n: 0 }).n, ht = n ? Math.max(3, n / top * 52) : 0;
+    svg.append(sv("rect", { class: n ? "bar" : null, style: `--i:${(0.2 + hr * 0.025).toFixed(3)}s`, x: hr * bw + 2, y: 58 - (ht || 2), width: bw - 4, height: ht || 2, rx: 1.5, fill: n ? "var(--s1)" : "var(--panel-2)" }));
+  }
+  for (const [hr, l] of [[0, "0:00"], [6, "6:00"], [12, "12:00"], [18, "18:00"]]) svg.append(sv("text", { class: "mini-l", x: hr * bw + 2, y: 74, text: l }));
+  return svg;
+}
+function miniTarget(t) {
+  const svg = mini("Where each run ended, measured from the last whole kilometre"), x = m => 6 + m / 1000 * (MW - 12);
+  svg.append(sv("rect", { x: x(0), y: 12, width: x(300) - x(0), height: 40, rx: 3, fill: "var(--band-a)" }), sv("line", { class: "axisl", x1: x(0), x2: x(1000), y1: 52, y2: 52 }));
+  t.over.forEach((m, i) => svg.append(sv("circle", { class: "mk", style: `--i:${(0.2 + i * 0.012).toFixed(3)}s`, cx: x(m), cy: 17 + (i * 11) % 31, r: 3, fill: "var(--s1)", opacity: .62 })));
+  svg.append(sv("text", { class: "mini-l", x: x(0), y: 70, text: "whole km" }), sv("text", { class: "mini-l", x: x(500), y: 70, "text-anchor": "middle", text: "+500 m" }), sv("text", { class: "mini-l", x: x(1000), y: 70, "text-anchor": "end", text: "next km" }));
+  return svg;
+}
+function miniBursts(t) {
+  const svg = mini("Spells of running through the year"), a = utc(S.first.slice(0, 4) + "-01-01"), b = utc(S.today.slice(0, 4) + "-12-31"), x = ms => 4 + (ms - a) / (b - a) * (MW - 8);
+  svg.append(sv("line", { x1: 4, x2: MW - 4, y1: 34, y2: 34, stroke: "var(--panel-2)", "stroke-width": 12, "stroke-linecap": "round" }));
+  t.spells.forEach((s, i) => svg.append(sv("line", { class: "mk", style: `--i:${(0.2 + i * 0.09).toFixed(3)}s`, x1: x(utc(s.from)), x2: Math.max(x(utc(s.to)), x(utc(s.from)) + .01), y1: 34, y2: 34, stroke: "var(--s1)", "stroke-width": 12, "stroke-linecap": "round" })));
+  const years = yearsOf();
+  if (years.length === 1) for (const mo of [0, 3, 6, 9]) svg.append(sv("text", { class: "mini-l", x: x(Date.UTC(years[0], mo, 1)), y: 66, text: MON[mo] }));
+  else years.forEach(y => svg.append(sv("text", { class: "mini-l", x: x(Date.UTC(y, 0, 1)), y: 66, text: String(y) })));
+  return svg;
+}
+function miniStart(t) {
+  const svg = mini("Pace of each kilometre against the run's average"), rows = t.shape, ext = Math.max(4, ...rows.map(r => Math.abs(r.pct))) * 1.15;
+  const x = i => 14 + i / (rows.length - 1) * (MW - 28), y = v => 32 + v / ext * 24;
+  svg.append(sv("line", { class: "ref", x1: 4, x2: MW - 4, y1: y(0), y2: y(0) }), sv("path", { class: "line", pathLength: 1, d: rows.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(r.pct)}`).join("") }));
+  rows.forEach((r, i) => svg.append(sv("circle", { class: "mk", style: `--i:${(0.3 + i * 0.1).toFixed(3)}s`, cx: x(i), cy: y(r.pct), r: i ? 3.5 : 5.5, fill: "var(--s1)", stroke: "var(--panel)", "stroke-width": 2 })));
+  svg.append(sv("text", { class: "mini-l", x: x(0) - 8, y: 74, text: "km 1" }), sv("text", { class: "mini-l", x: MW - 4, y: 74, "text-anchor": "end", text: "km " + rows[rows.length - 1].km }), sv("text", { class: "mini-l", x: MW - 4, y: y(0) - 6, "text-anchor": "end", text: "run average" }));
+  return svg;
+}
+function miniGear(t) {
+  const svg = mini("Pace of every run"), lo = Math.min(...t.paces) - 10, hi = Math.max(...t.paces) + 10, x = p => 6 + (hi - p) / (hi - lo) * (MW - 12);      // faster to the right
+  svg.append(sv("rect", { x: x(t.q3), y: 10, width: x(t.q1) - x(t.q3), height: 42, rx: 3, fill: "var(--band-a)" }), sv("line", { class: "axisl", x1: 6, x2: MW - 6, y1: 52, y2: 52 }));
+  t.paces.forEach((p, i) => svg.append(sv("circle", { class: "mk", style: `--i:${(0.2 + i * 0.015).toFixed(3)}s`, cx: x(p), cy: 17 + (i * 7) % 29, r: 3.6, fill: "var(--s1)", opacity: .78 })));
+  svg.append(sv("text", { class: "mini-l", x: 6, y: 70, text: "slower" }), sv("text", { class: "mini-l", x: (x(t.q1) + x(t.q3)) / 2, y: 70, "text-anchor": "middle", text: `${pace(t.q3)} to ${pace(t.q1)}` }), sv("text", { class: "mini-l", x: MW - 6, y: 70, "text-anchor": "end", text: "faster" }));
+  return svg;
+}
+function miniLong(t) {
+  const svg = mini("Days of the week of the long runs"), bw = MW / 7;
+  for (let d = 0; d < 7; d++) {
+    const n = t.days.filter(x => x === d).length;
+    for (let k = 0; k < Math.max(n, 1); k++) svg.append(sv("circle", { class: n ? "mk" : null, style: `--i:${(0.2 + d * 0.06 + k * 0.08).toFixed(3)}s`, cx: d * bw + bw / 2, cy: 46 - k * 13, r: 5, fill: n ? "var(--s1)" : "none", stroke: n ? "none" : "var(--axis)", "stroke-width": 1.2 }));
+    svg.append(sv("text", { class: "mini-l", x: d * bw + bw / 2, y: 72, "text-anchor": "middle", text: WDAY[d].slice(0, 3) }));
+  }
+  return svg;
+}
+const MINI = { clock: miniClock, target: miniTarget, bursts: miniBursts, start: miniStart, gear: miniGear, long: miniLong };
+function traitCard(t) {
+  return h("article", { class: "panel trait" }, h("h3", { text: t.title }), h("p", { text: t.text }), MINI[t.key] ? MINI[t.key](t) : t.n != null ? h("div", { class: "count", text: String(t.n) }) : h("div"));
+}
+
+// ---------------------------------------------------------------- overview
+function seasonChart(chs) {
+  return chart(w => {
+    const H = 190, m = { l: 0, r: 0, t: 30, b: 24 }, ph = H - m.t - m.b;
+    const a = utc(S.first.slice(0, 4) + "-01-01"), b = utc(S.today.slice(0, 4) + "-12-31"), x = ms => m.l + (ms - a) / (b - a) * (w - m.l - m.r);
+    const top = Math.max(...RUNS.map(r => r.km)), svg = sv("svg", { viewBox: `0 0 ${w} ${H}`, role: "group", "aria-label": "Every run through the season, by chapter" });
+    chs.forEach((c, i) => {
+      const x1 = x(utc(c.from)), x2 = x(utc(c.to || S.today) + DAYMS);
+      svg.append(sv("rect", { x: x1, y: m.t - 6, width: Math.max(1, x2 - x1 - 2), height: ph + 6, fill: i % 2 ? "var(--band-b)" : "var(--band-a)" }),
+        sv("text", { x: x1 + 2, y: 14, style: "font-family:var(--display);font-size:13px;font-weight:600;fill:var(--accent-ink)", text: String(i + 1) }));
+      if (x2 - x1 > c.title.length * 6.6 + 24) svg.append(sv("text", { class: "mini-l", x: x1 + 14, y: 14, text: c.title }));
+    });
+    svg.append(sv("line", { class: "axisl", x1: 0, x2: w, y1: m.t + ph, y2: m.t + ph }));
+    const years = yearsOf(), ticks = [];
+    years.forEach(y => { for (let mo = 0; mo < 12; mo++) ticks.push({ x: x(Date.UTC(y, mo, 1)) + 2, anchor: "start", text: MON[mo] + (years.length > 1 && mo === 0 ? " " + String(y).slice(2) : "") }); });
+    for (const l of spaced(ticks)) svg.append(sv("text", { x: l.x, y: H - 6, text: l.text }));
+    for (const r of RUNS) {
+      const ht = Math.max(3, r.km / top * ph), cx = x(utc(r.date) + DAYMS / 2);
+      const g = sv("a", { href: "#/run/" + r.id, "aria-label": `${dshort(r.date)}: ${km1(r.km)} km` }, sv("rect", { class: "hit", x: cx - 2.5, y: m.t, width: 5, height: ph }), sv("rect", { class: "bar mark", style: `--i:${((utc(r.date) - a) / (b - a) * 1.1).toFixed(3)}s`, x: cx - 2, y: m.t + ph - ht, width: 4, height: ht, rx: 2 }));
+      tipOn(g, `${dshort(r.date)} · ${r.name}`, runFacts(r));
+      svg.append(g);
+    }
+    return svg;
+  }, 190);
+}
+function nowBlock() {
+  const n = S.now, c = S.consistency, last = RUNS[RUNS.length - 1], d = new Date(), ago = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - utc(last.date)) / DAYMS);
+  const ratio = n.typicalKm ? n.km / n.typicalKm : 1;
+  const say = n.n === 0 ? "Time for a comeback." : ratio >= 1.3 ? "You are on a roll." : ratio <= 0.7 ? "A quiet few weeks." : "Right on your usual.";
+  const when = ago <= 0 ? "today" : ago === 1 ? "yesterday" : `${ago} days ago`;
+  return h("section", { class: "sec" }, h("div", { class: "wrap" }, h("div", { class: "panel now" },
+    h("div", null, h("div", { class: "eyebrow", text: "Right now" }), h("h2", { style: "margin-top:10px", text: say }),
+      h("p", { text: n.n ? `${Math.round(n.km)} km in the last four weeks. Your usual is ${Math.round(n.typicalKm)}.` : `Your usual four weeks is ${Math.round(n.typicalKm)} km.` })),
+    el("trio", h("div", null, h("b", { text: String(c.currentWeekStreak) }), c.currentWeekStreak === 1 ? "week in a row" : "weeks in a row"),
+      h("div", null, h("b", { text: n.n ? pace(n.pace) : "–" }), "per km lately"),
+      h("div", null, h("b", null, runLink(last, km1(last.km))), `km, ${when}`)))));
+}
+function bib(r) {
+  const b = r.top[0], run = BYID[b.id];
+  return h("div", { class: "bib" }, h("div", { class: "d", text: r.label }), h("div", { class: "t", text: clock(b.t) }), h("div", { class: "p" }, `${pace(b.pace)} per km`, gpsTag(run)), h("div", { class: "w" }, runLink(run, dshort(b.date))));
+}
+// the written profile is hand-made and dated; once newer runs have made a sentence untrue (read.stale), it is shown
+// only on the runner page, as a dated portrait, and the headlines here are computed from the runs instead
+const freshRead = () => S.read && !S.read.stale ? S.read : null;
+function pageHome() {
+  const t = S.total, read = freshRead(), years = yearsOf(), year = years[years.length - 1], lead = trait("bursts") || (S.traits || [])[0];
+  const fact = (l, n, fmt, v) => h("div", null, n != null ? countUp(h("b"), n, fmt) : h("b", { text: v }), l);
+  return h("div", null,
+    h("div", { class: "wrap" }, h("div", { class: "dusk" },
+      h("div", null, h("div", { class: "eyebrow", text: `Sreekar, since ${MONTH[+S.first.slice(5, 7) - 1]} ${S.first.slice(0, 4)}` }),
+        h("h1", { text: read ? read.headline : lead ? lead.title + "." : "Every run, in one place." }), h("p", { class: "lede", text: read ? read.lede : lead ? lead.text : `${plural(t.n, "run")} so far.` }),
+        el("facts", fact("kilometres", t.km, km1), fact("runs", t.n, v => String(Math.round(v))), fact("per km", null, null, pace(t.pace)))),
+      h("div", { class: "art" }, yearTrack(year), h("div", { class: "cap", text: "Your year as one lap. Each line is a run." })))),
+    sec("How you run", "Three things your runs give away", null,
+      el("grid g3", (S.traits || []).slice(0, 3).map(traitCard)), h("a", { class: "more", href: "#/runner", text: "Meet the runner →" })),
+    read && read.chapters ? sec(years.length > 1 ? `${years[0]} to ${year}` : String(year), `A year in ${read.chapters.length} chapters`, null,
+      seasonChart(read.chapters),
+      el("chapters", read.chapters.map((c, i) => h("div", { class: "chapter" }, h("div", { class: "n", text: String(i + 1).padStart(2, "0") }), h("h3", { text: c.title }), h("div", { class: "when", text: `${span(c.from, c.last)} · ${plural(c.n, "run")}` }), h("p", { text: c.text }))))) :
+      sec(years.length > 1 ? `${years[0]} to ${year}` : String(year), "Every run, in order", null, seasonChart([])),
+    nowBlock(),
+    sec("Personal bests", "Your fastest, pinned up", null, el("bibs", S.records.map(bib)), gpsNote(S.records.map(r => BYID[r.top[0].id])), h("a", { class: "more", href: "#/records", text: "All records →" })));
+}
+
+// ---------------------------------------------------------------- the runner
+function pageRunner() {
+  const read = S.read, fresh = freshRead();
+  return h("div", null,
+    h("div", { class: "wrap phead" }, h("div", { class: "eyebrow", text: "The runner" }), h("h1", { text: fresh ? fresh.headline : "What your runs give away" }),
+      h("p", { class: "lede", text: fresh ? fresh.lede : read ? `A portrait from ${dshort(read.written)}, after ${read.runs} runs.` : "Habits read from the recordings." })),
+    read ? h("section", { class: "sec", style: "padding-top:56px" }, h("div", { class: "wrap" },
+      el("says", read.paragraphs.map((p, i) => el("say", el("i", String(i + 1).padStart(2, "0")), h("h2", { text: p.h }), h("p", { text: p.t })))),
+      h("p", { class: "note", text: fresh ? `Written on ${dshort(read.written)} from ${read.runs} runs. Every figure is checked against the recordings.` : `Written on ${dshort(read.written)} from ${read.runs} runs. You have run since, so some of this has moved on; the habits below are always current.` }))) : null,
+    sec("Habits", "The evidence", null, el("grid g3", (S.traits || []).map(traitCard))),
+    h("section", { class: "sec", style: "padding-top:48px" }, h("div", { class: "wrap" }, h("details", { class: "fold" }, h("summary", { text: "What these recordings cannot tell" }), aboutList()))));
+}
+function aboutList() {
+  const k = S.skipped, g = S.gps;
+  return h("ul", null,
+    h("li", { text: "Effort. No heart-rate sensor was worn, so how hard a run felt cannot be read." }),
+    h("li", { text: "Hills. A phone's altitude readings are not usable." }),
+    h("li", { text: `Exact distances. Phone GPS sometimes jumps. In ${g.noted} of ${g.n} recordings, ${g.noteFrom}% or more of the distance came from jumps (${g.max}% at most); those are marked ≈ and may be slightly short. Nothing is corrected.` }),
+    h("li", { text: "Pace is moving time over distance. Bests are timed start to finish, stops included. The best single kilometre is left out: one GPS jump can move it by half a minute." }),
+    h("li", { text: `Runs only: ${k.otherSports} other ${k.otherSports === 1 ? "activity" : "activities"} and ${k.zeroDistance} empty ${k.zeroDistance === 1 ? "entry" : "entries"} are left out. Weeks run Monday to Sunday.` }));
+}
+
+// ---------------------------------------------------------------- patterns
+function card(title, sub, ...body) { return h("div", { class: "panel" }, h("h3", { style: sub ? null : "margin-bottom:14px", text: title }), sub ? h("p", { class: "sub", text: sub }) : null, body); }
+function weeklyCard() {
+  const rows = S.weeks.map((wk, i) => {
+    const d = new Date(utc(wk.start)), prev = i ? new Date(utc(S.weeks[i - 1].start)) : null, end = isoOf(utc(wk.start) + 6 * DAYMS);
+    return { v: wk.km, xl: (!prev || prev.getUTCMonth() !== d.getUTCMonth()) && (i || d.getUTCDate() <= 7) ? MON[d.getUTCMonth()] : null,
+      tip: [`${dshort(wk.start)} to ${dshort(end)}`, wk.n ? [["Distance", km1(wk.km) + " km"], ["Runs", String(wk.n)], ["Pace", pace(wk.pace) + " /km"]] : [["No runs", ""]]] };
+  });
+  const c = S.consistency, b = trait("bursts");
+  return card(b && b.spells.length >= 4 ? "Bursts and gaps" : "Week by week", `Kilometres per week. You ran in ${c.activeWeeks} of ${c.weeks}.`,
+    chart(w => columns(w, rows, { unit: "km", label: "Distance per week" }), 226),
+    tableView(["Week starting", "Runs", "Distance (km)", "Time", "Pace (/km)"], S.weeks.map(wk => [dshort(wk.start), wk.n, km1(wk.km), wk.n ? clock(wk.mov) : "–", wk.n ? pace(wk.pace) : "–"])));
+}
+function paceScatter() {
+  const pts = RUNS.filter(r => !r.manual);
+  const draw = w => {
+    const H = 310, m = { l: 42, r: 12, t: 24, b: 26 }, pw = w - m.l - m.r;
+    const lo = Math.floor((Math.min(...pts.map(r => r.pace)) - 15) / 30) * 30, hi = Math.ceil((Math.max(...pts.map(r => r.pace)) + 15) / 30) * 30;
+    const t0 = utc(S.first.slice(0, 8) + "01"), t1 = utc(S.today) + 5 * DAYMS, x = t => m.l + (t - t0) / (t1 - t0) * pw;
+    const svg = sv("svg", { viewBox: `0 0 ${w} ${H}`, role: "group", "aria-label": "Pace of every run over time" }), y = paceFrame(w, H, m, lo, hi, svg);
+    svg.append(sv("line", { class: "axisl", x1: m.l, x2: w - m.r, y1: H - m.b, y2: H - m.b }));
+    for (const l of spaced(S.months.map((mo, i) => ({ x: x(utc(mo.m + "-01")), anchor: "start", text: MON[+mo.m.slice(5) - 1] + (mo.m.endsWith("-01") || i === 0 ? " " + mo.m.slice(2, 4) : "") })))) svg.append(sv("text", { x: l.x, y: H - 7, text: l.text }));
+    for (const r of pts) {
+      const a = sv("a", { href: "#/run/" + r.id, "aria-label": `${dshort(r.date)}: ${km1(r.km)} km at ${pace(r.pace)} per km` },
+        sv("circle", { class: "hit", cx: x(utc(r.date)), cy: y(r.pace), r: 12 }), sv("circle", { class: "dot mark", style: `--i:${((utc(r.date) - t0) / (t1 - t0) * 0.9).toFixed(3)}s`, cx: x(utc(r.date)), cy: y(r.pace), r: 5.5, fill: BAND[r.band].color }));
+      tipOn(a, `${dshort(r.date)} · ${r.name}`, runFacts(r));
+      svg.append(a);
+    }
+    return svg;
+  };
+  const g = trait("gear");
+  return card(g ? "One pace, whatever the distance" : "Pace of every run", "One dot per run. Higher is faster.",
+    el("legend", Object.entries(BAND).map(([k, b]) => h("span", null, h("i", { style: `background:${b.color}` }), b.label))),
+    chart(draw, 310),
+    tableView(["Date", "Run", "Length", "Distance (km)", "Pace (/km)"], [...pts].reverse().map(r => [dshort(r.date), runLink(r), BAND[r.band].label, km2(r.km), pace(r.pace)]), 3));
+}
+function shapeCard() {
+  const P = S.pacing, rows = P.shape;
+  if (rows.length < 3) return null;
+  const draw = w => {
+    const H = 250, m = { l: 78, r: 14, t: 22, b: 36 }, pw = w - m.l - m.r, ph = H - m.t - m.b;
+    const ext = Math.max(4, Math.ceil(Math.max(...rows.map(r => Math.abs(r.pct))) / 2) * 2), y = v => m.t + (v + ext) / (2 * ext) * ph, x = i => m.l + i / (rows.length - 1) * pw;
+    const svg = sv("svg", { viewBox: `0 0 ${w} ${H}`, role: "img", "aria-label": "Pace of each kilometre against the run's average" });
+    for (const t of [-ext, -ext / 2, 0, ext / 2, ext]) svg.append(sv("line", { class: t ? "gridl" : "ref", x1: m.l, x2: w - m.r, y1: y(t), y2: y(t) }), sv("text", { x: m.l - 7, y: y(t) + 4, "text-anchor": "end", text: t ? `${Math.abs(t)}% ${t < 0 ? "faster" : "slower"}` : "run average" }));
+    svg.append(sv("path", { class: "line", pathLength: 1, d: rows.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(r.pct)}`).join("") }));
+    rows.forEach((r, i) => {
+      const g = sv("g", null, sv("circle", { class: "hit", cx: x(i), cy: y(r.pct), r: 14 }), sv("circle", { class: "dot", style: `--i:${(0.25 + i * 0.1).toFixed(3)}s`, cx: x(i), cy: y(r.pct), r: 5, fill: "var(--s1)" }));
+      tipOn(g, `Kilometre ${r.km}`, [[`${Math.abs(r.pct).toFixed(1)}% ${r.pct < 0 ? "faster" : "slower"}`, ""], ["Runs", String(r.n)]]);
+      svg.append(g);
+    });
+    for (const l of spaced(rows.map((r, i) => ({ x: x(i), text: "km " + r.km })))) svg.append(sv("text", { x: l.x, y: H - 7, "text-anchor": "middle", text: l.text }));
+    return svg;
+  };
+  const f = rows[0];
+  return card(f.pct <= -3 ? "Out fast, then you settle" : f.pct >= 3 ? "A careful first kilometre" : "Even from the first kilometre", `Each kilometre against the run's average, over ${P.shapeRuns} medium runs.`,
+    chart(draw, 250), tableView(["Kilometre", "Against the run's average", "Runs"], rows.map(r => ["km " + r.km, `${Math.abs(r.pct).toFixed(1)}% ${r.pct < 0 ? "faster" : "slower"}`, r.n])));
+}
+function halvesCard() {
+  const P = S.pacing, rs = RUNS.filter(r => r.fade != null), edges = [-12, -8, -4, 0, 4, 8, 12, 16], bins = [];
+  for (let i = 0; i <= edges.length; i++) {
+    const lo = i ? edges[i - 1] : -Infinity, hi = i < edges.length ? edges[i] : Infinity, n = rs.filter(r => r.fade >= lo && r.fade < hi).length, side = v => `${Math.abs(v)}% ${v < 0 ? "faster" : "slower"}`;
+    const name = lo === -Infinity ? `More than ${side(hi)}` : hi === Infinity ? `${side(lo)} or more` : hi <= 0 ? `${Math.abs(hi)} to ${side(lo)}` : `${lo} to ${side(hi)}`;
+    bins.push({ v: n, name, edge: i === 0 ? null : (edges[i - 1] === 0 ? "even" : (edges[i - 1] > 0 ? "+" : "−") + Math.abs(edges[i - 1]) + "%"), tip: [`Second half ${name.toLowerCase()}`, [["Runs", String(n)]]] });
+  }
+  const draw = w => {            // the tick labels sit on the bin edges
+    const svg = columns(w, bins, { unit: "runs", label: "Second half against first half" }), band = (w - 40) / bins.length;
+    for (const l of spaced(bins.map((b, i) => ({ x: 34 + i * band, text: b.edge })).filter(l => l.text), 9)) svg.append(sv("text", { x: l.x, y: 220, "text-anchor": "middle", text: l.text }));
+    return svg;
+  };
+  return card(P.negative * 2 < P.n ? "You slow down in the second half" : "You finish faster than you start", `Second half against first. Faster in ${P.negative} of ${P.n} runs.`,
+    chart(draw, 226), tableView(["Second half was", "Runs"], bins.map(b => [b.name, b.v])));
+}
+function whenCards() {
+  const wd = S.byWeekday.map((d, i) => ({ v: d.n, xl: d.k, tip: [WDAY[i], d.n ? [["Runs", String(d.n)], ["Distance", km1(d.km) + " km"], ["Pace", pace(d.pace) + " /km"]] : [["No runs", ""]]] }));
+  const hours = []; for (let hr = 5; hr <= 22; hr++) { const d = S.byHour.find(x => x.k === hr) || { n: 0 }; hours.push({ v: d.n, xl: hr % 3 === 0 ? pad(hr) + ":00" : null, tip: [`Started between ${pad(hr)}:00 and ${pad(hr)}:59`, d.n ? [["Runs", String(d.n)], ["Distance", km1(d.km) + " km"], ["Pace", pace(d.pace) + " /km"]] : [["No runs", ""]]] }); }
+  const outside = S.byHour.filter(x => x.k < 5 || x.k > 22).reduce((a, x) => a + x.n, 0), top = S.byWeekday.reduce((a, d, i) => d.n > S.byWeekday[a].n ? i : a, 0), c = trait("clock"), l = trait("long");
+  return [card(c ? c.title : "Time of day", "Runs by starting hour" + (outside ? ` (${plural(outside, "run")} outside 05:00 to 22:59 not drawn).` : "."), chart(w => columns(w, hours, { unit: "runs", label: "Runs by starting hour" }), 226),
+      tableView(["Hour", "Runs", "Distance (km)", "Pace (/km)"], S.byHour.map(d => [pad(d.k) + ":00", d.n, km1(d.km), pace(d.pace)]))),
+    card(`${WDAY[top]} is your day`, l ? "Runs by weekday. The long ones wait for the weekend." : "Runs by weekday.", chart(w => columns(w, wd, { unit: "runs", label: "Runs by day of the week" }), 226),
+      tableView(["Day", "Runs", "Distance (km)", "Pace (/km)"], S.byWeekday.map((d, i) => [WDAY[i], d.n, km1(d.km), d.n ? pace(d.pace) : "–"])))];
+}
+function tbl(head, rows, numFrom = 1, numTo = 99) {          // columns numFrom to numTo - 1 hold numbers and are set right
+  const cls = i => i >= numFrom && i < numTo ? "num" : null;
+  const scroll = h("div", { class: "scroll", tabindex: 0, role: "group", "aria-label": "Table" });
+  return addKids(scroll, [h("table", null, h("thead", null, h("tr", null, head.map((t, i) => h("th", { class: cls(i) }, t[0] === "~" ? h("span", { class: "vh", text: t.slice(1) }) : t)))), h("tbody", null, rows.map(r => h("tr", null, r.map((c, i) => h("td", { class: cls(i) }, c))))))]);
+}
+function pagePatterns() {
+  return h("div", null,
+    h("div", { class: "wrap phead" }, h("div", { class: "eyebrow", text: "Patterns" }), h("h1", { text: "When, how fast, how steady" }), h("p", { class: "lede", text: "Six pictures of your running. Hover or tap any of them." })),
+    sec("Rhythm", "When you run", null, el("stack", weeklyCard(), el("grid g2", whenCards()))),
+    sec("Pace", "How fast you go", null, paceScatter()),
+    sec("Inside a run", "How you spend it", null, el("grid g2", shapeCard(), halvesCard())));
+}
+
+// ---------------------------------------------------------------- records
+function pageRecords() {
+  const top = (title, rows) => h("div", { class: "panel" }, h("h3", { style: "margin-bottom:10px", text: title }), el("rows", rows.map(([a, b]) => el("rw", h("span", null, a), h("span", null, b)))));
+  const byKm = [...RUNS].sort((a, b) => b.km - a.km || a.ts - b.ts).slice(0, 5), byPace = RUNS.filter(r => r.km >= 3).sort((a, b) => a.pace - b.pace || a.ts - b.ts).slice(0, 5);
+  const weeks = S.weeks.filter(w => w.n).sort((a, b) => b.km - a.km).slice(0, 5), deep = S.records.filter(r => r.top.length > 1);
+  return h("div", null,
+    h("div", { class: "wrap phead" }, h("div", { class: "eyebrow", text: "Records" }), h("h1", { text: "Fastest and furthest" }), h("p", { class: "lede", text: "Your best at each distance, timed start to finish." })),
+    h("section", { class: "sec", style: "padding-top:44px" }, h("div", { class: "wrap" }, el("bibs", S.records.map(bib)), gpsNote(RUNS))),
+    deep.length ? sec("The chase", "How close the others came", null, el("grid g2", deep.map(r => h("div", { class: "panel" }, h("h3", { style: "margin-bottom:8px", text: r.label }),
+      tbl(["~Place", "Time", "Per km", "~Run"], r.top.map((x, i) => [ordinal(i + 1), clock(x.t), pace(x.pace), [runLink(BYID[x.id], dshort(x.date)), gpsTag(BYID[x.id])]]), 1, 3))))) : null,
+    sec("Beyond the clock", "Long days and big weeks", null, el("grid g3",
+      top("Longest runs", byKm.map(r => [[runLink(r, `${km1(r.km)} km`), gpsTag(r)], dshort(r.date)])),
+      top("Fastest runs", byPace.map(r => [[runLink(r, `${pace(r.pace)} per km`), gpsTag(r)], `${km1(r.km)} km`])),
+      top("Biggest weeks", weeks.map(w => [`${km1(w.km)} km`, `from ${dshort(w.start).replace(/ \d{4}$/, "")}`])))));
+}
+
+// ---------------------------------------------------------------- all runs
+const SORTS = { date: r => r.ts, km: r => r.km, mov: r => r.mov, pace: r => r.pace, stop: r => r.stop, fade: r => r.fade };
+function pageRuns(q) {
+  const band = own(BAND, q.get("band")) ? q.get("band") : "", [sk, sd] = (q.get("sort") || "date-desc").split("-"), key = own(SORTS, sk) ? sk : "date", desc = sd !== "asc";
+  const rows = RUNS.filter(r => !band || r.band === band).sort((a, b) => {
+    const x = SORTS[key](a), y = SORTS[key](b);
+    if (x == null || y == null) return (x == null) - (y == null) || b.ts - a.ts;        // runs without the value go last
+    return (desc ? y - x : x - y) || b.ts - a.ts;
+  });
+  const go = (b, s) => { const p = new URLSearchParams(); if (b) p.set("band", b); if (s !== "date-desc") p.set("sort", s); const qs = p.toString(); location.hash = "#/runs" + (qs ? "?" + qs : ""); };
+  const th = (label, k, firstDesc, opt) => h("th", { class: opt ? "num opt" : "num", "aria-sort": key === k ? (desc ? "descending" : "ascending") : null },
+    h("button", { type: "button", onclick: () => go(band, `${k}-${key === k ? (desc ? "asc" : "desc") : (firstDesc ? "desc" : "asc")}`) }, label, key === k ? (desc ? " ↓" : " ↑") : ""));
+  const sum = rows.reduce((a, r) => a + r.km, 0);
+  return h("div", null,
+    h("div", { class: "wrap phead" }, h("div", { class: "eyebrow", text: "Runs" }), h("h1", { text: "Every run" }), h("p", { class: "lede", text: `${plural(rows.length, "run")}, ${km1(sum)} km. Pick one to see how it went.` })),
+    h("section", { class: "sec", style: "padding-top:40px" }, h("div", { class: "wrap" },
+      el("chips", [["", "All", RUNS.length], ...Object.entries(BAND).map(([k, b]) => [k, b.label, RUNS.filter(r => r.band === k).length])].map(([k, l, n]) =>
+        h("button", { class: "chip", type: "button", "aria-pressed": String(band === k), onclick: () => go(k, `${key}-${desc ? "desc" : "asc"}`) }, `${l} · ${n}`))),
+      h("div", { class: "panel" }, h("div", { class: "scroll", tabindex: 0, role: "group", "aria-label": "Every run" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", { "aria-sort": key === "date" ? (desc ? "descending" : "ascending") : null }, h("button", { type: "button", onclick: () => go(band, `date-${key === "date" && desc ? "asc" : "desc"}`) }, "Date", key === "date" ? (desc ? " ↓" : " ↑") : "")), h("th", { text: "Run" }), th("Distance", "km", true), th("Time", "mov", true, true), th("Pace", "pace", false), th("Stopped", "stop", true, true), th("Second half", "fade", false, true))),
+        h("tbody", null, rows.map(r => h("tr", null, h("td", null, dshort(r.date).slice(0, -5), h("span", { class: "opt", text: dshort(r.date).slice(-5) })), h("td", { class: "name" }, runLink(r), gpsTag(r)), h("td", { class: "num", text: km2(r.km) + " km" }), h("td", { class: "num opt", text: clock(r.mov) }),
+          h("td", { class: "num", text: pace(r.pace) + " /km" }), h("td", { class: "num opt", text: r.stop ? dur(r.stop) : "–" }), h("td", { class: "num opt", text: fadeText(r) }))))))))));
+}
+
+// ---------------------------------------------------------------- one run
+function splitChart(full, avg) {
+  return chart(w => {
+    const H = 260, m = { l: 42, r: 14, t: 24, b: 28 }, pw = w - m.l - m.r, ps = full.map(s => s.pace);
+    const lo = Math.floor((Math.min(...ps) - 12) / 15) * 15, hi = Math.ceil((Math.max(...ps) + 12) / 15) * 15;
+    const svg = sv("svg", { viewBox: `0 0 ${w} ${H}`, role: "img", "aria-label": "Pace of each kilometre" }), y = paceFrame(w, H, m, lo, hi, svg);
+    const x = i => m.l + (full.length === 1 ? pw / 2 : 10 + i / (full.length - 1) * (pw - 20));
+    svg.append(sv("line", { class: "ref", x1: m.l, x2: w - m.r, y1: y(avg), y2: y(avg) }));
+    svg.append(sv("path", { class: "line", pathLength: 1, d: full.map((s, i) => `${i ? "L" : "M"}${x(i)},${y(s.pace)}`).join("") }));
+    full.forEach((s, i) => {
+      const g = sv("g", null, sv("circle", { class: "hit", cx: x(i), cy: y(s.pace), r: Math.max(8, Math.min(14, pw / full.length / 2)) }), sv("circle", { class: "dot", style: `--i:${(0.25 + i / full.length * 0.8).toFixed(3)}s`, cx: x(i), cy: y(s.pace), r: 4.5, fill: "var(--s1)" }));
+      tipOn(g, `Kilometre ${s.k}`, [["Pace", pace(s.pace) + " /km"], ["Stopped", s.stop ? dur(s.stop) : "none"]]);
+      svg.append(g);
+    });
+    for (const l of spaced(full.map((s, i) => ({ x: x(i), text: s.k })), 8)) svg.append(sv("text", { x: l.x, y: H - 7, "text-anchor": "middle", text: l.text }));
+    return svg;
+  }, 260);
+}
+async function pageRun(id) {
+  const base = own(BYID, id) && /^[0-9a-f]{12}$/.test(id) ? BYID[id] : null;
+  if (!base) return h("div", { class: "wrap" }, h("p", { class: "err", text: "There is no run with that number." }));
+  const r = await getJSON(`data/r/${id}.json`), i = RUNS.indexOf(base), prev = RUNS[i - 1], next = RUNS[i + 1];
+  document.title = `${r.name} · ${dshort(r.date)} · Sreekar · Running`;
+  const splits = r.splits.map((s, k) => ({ k: k + 1, m: s[0], mov: s[1], stop: Math.max(0, s[2] - s[1]), pace: s[1] / s[0] * 1000, full: s[0] >= 950 })), full = splits.filter(s => s.full);
+  const avgFull = full.length ? full.reduce((a, s) => a + s.mov, 0) / full.reduce((a, s) => a + s.m, 0) * 1000 : null;
+  const same = RUNS.filter(x => x.band === r.band).sort((a, b) => a.pace - b.pace || a.ts - b.ts), rank = same.findIndex(x => x.id === id) + 1, longer = RUNS.filter(x => x.km > r.km).length + 1, bname = r.band === "mid" ? "medium" : r.band;
+  const fig = (l, v, unit, x) => el("fig", el("l", l), h("div", { class: "v" }, v, unit ? h("small", { text: unit }) : null), x ? el("x", x) : null);
+  const bests = S.records.filter(rec => r.best[rec.key] != null).map(rec => {
+    const all = RUNS.filter(x => x.best[rec.key] != null).sort((a, b) => a.best[rec.key] - b.best[rec.key] || a.ts - b.ts), pos = all.findIndex(x => x.id === id) + 1;
+    return [rec.label, clock(r.best[rec.key]), pace(r.best[rec.key] / rec.m * 1000), all.length === 1 ? "only one" : `${ordinal(pos)} of ${all.length}`];
+  });
+  return h("div", null,
+    h("div", { class: "wrap phead" }, h("div", { class: "eyebrow" }, h("a", { href: "#/runs", text: "Runs" }), ` · ${dlong(r.date)} · ${r.time}`), h("h1", { text: r.name }),
+      r.story && r.story.length ? h("p", { class: "story", text: r.story.join(" ") }) : h("p", { class: "lede", text: `A ${bname} run in the ${r.period}.` }),
+      noisy(r) ? h("p", { class: "note", text: `≈ GPS jumps made up ${r.gps}% of this recording, so the true distance may be slightly shorter and the pace slightly slower.` }) : null),
+    h("section", { class: "sec", style: "padding-top:44px" }, h("div", { class: "wrap stack", style: "gap:28px" }, h("h2", { class: "vh", text: "The run in figures" }),
+      el("figs", fig("Distance", km2(r.km), "km", longer === 1 ? "the longest run" : `${ordinal(longer)} longest of ${RUNS.length}`),
+        fig("Moving time", clock(r.mov), null, `${clock(r.elap)} start to finish`),
+        fig("Pace", pace(r.pace), "/km", rank === 1 ? `fastest of ${same.length} ${bname} runs` : `${ordinal(rank)} fastest of ${same.length} ${bname} runs`),
+        fig("Stopped", durNodes(r.stop), null, "not counted in the pace"),
+        r.fastKm ? fig("Fastest km", pace(r.fastKm), "/km", `slowest ${pace(r.slowKm)}`) : null,
+        r.fade != null ? fig("Second half", r.fade === 0 ? "even" : Math.abs(r.fade).toFixed(1) + "%", r.fade === 0 ? null : r.fade > 0 ? "slower" : "faster", "than the first half") : null),
+      full.length >= 2 ? card("Kilometre by kilometre", `Higher is faster. The dashed line is the average, ${pace(avgFull)} per km.`, splitChart(full, avgFull)) : null,
+      el("grid g2",
+        splits.length ? card("Splits", null,
+          tbl(["Km", "Per km", "Time", "Stopped"], splits.map(s => [s.full ? String(s.k) : `${s.k} (${Math.round(s.m)} m)`, pace(s.pace), clock(s.mov), s.stop ? dur(s.stop) : "–"]))) : card("Splits", "No kilometre splits were recorded for this run."),
+        card("Best efforts", null,
+          bests.length ? tbl(["~Distance", "Time", "Per km", "Rank"], bests, 1, 3) : h("p", { class: "sub", text: "Too short to hold a 5 km, the shortest best kept." }))),
+      el("pn", prev ? h("a", { href: "#/run/" + prev.id, text: `← ${dshort(prev.date)} · ${km1(prev.km)} km` }) : h("span"), next ? h("a", { href: "#/run/" + next.id, text: `${dshort(next.date)} · ${km1(next.km)} km →` }) : h("span")))));
+}
+
+// ---------------------------------------------------------------- router
+const TITLES = { home: "Sreekar · Running", runner: "The runner · Sreekar · Running", patterns: "Patterns · Sreekar · Running", records: "Records · Sreekar · Running", runs: "Runs · Sreekar · Running" };
+let token = 0;
+async function route() {
+  const mine = ++token, app = document.getElementById("app");
+  const [path, query] = location.hash.replace(/^#\/?/, "").split("?"), parts = path.split("/").filter(Boolean), q = new URLSearchParams(query || "");
+  const page = parts[0] || "home";
+  tipHide();
+  try {
+    if (!S) { [S, RUNS] = await Promise.all([getJSON("data/stats.json"), getJSON("data/runs.json")]); BYID = Object.fromEntries(RUNS.map(r => [r.id, r])); }
+    document.getElementById("upd").textContent = "Updated " + dshort(S.generated.slice(0, 10));
+    document.title = own(TITLES, page) ? TITLES[page] : TITLES.home;
+    const old = observers; observers = [];
+    const view = page === "runner" ? pageRunner() : page === "patterns" ? pagePatterns() : page === "records" ? pageRecords() : page === "runs" ? pageRuns(q) : page === "run" ? await pageRun(parts[1]) : page === "home" ? pageHome() : h("div", { class: "wrap" }, h("p", { class: "err", text: "That page does not exist." }));
+    if (mine !== token) return;
+    old.forEach(o => o.disconnect());
+    app.replaceChildren(view);
+    reveal(app);
+  } catch (e) {
+    if (mine !== token) return;
+    app.replaceChildren(h("div", { class: "wrap" }, h("p", { class: "err", text: "The data could not be loaded. Try again in a moment." })));
+    console.error(e);
+  }
+  for (const a of document.querySelectorAll("nav a")) a.classList.toggle("on", a.id === "nav-" + (page === "run" ? "runs" : page));
+  if (route.last !== path) scrollTo(0, 0);
+  route.last = path;
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
